@@ -39,9 +39,17 @@ export default defineConfig(({ command }) => {
   };
   const robotsMetaContent = robotsMeta[environment];
 
-  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512];
-  const sizesBackgroundWhite: never[] = [];
+  const appleTouchSize = 180;
+  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 192, 256, 384, 512];
   const sizesFavicon = [64];
+  const backgroundIcons = [
+    {
+      sizes: [appleTouchSize],
+      background: VITE_DEFAULT_THEME_COLOR,
+      suffix: '',
+      includeInManifest: false,
+    },
+  ];
 
   const buildInfoPath = path.resolve(appDirectory, VITE_OUTPUT_DIR, 'build-info.txt');
   return {
@@ -67,7 +75,8 @@ export default defineConfig(({ command }) => {
         pathOutputDirectory: path.resolve(appDirectory, 'public/icons'),
         prefix: 'icon',
         sizesBackgroundTransparent: sizesBackgroundTransparent,
-        sizesBackgroundWhite: sizesBackgroundWhite,
+        sizesBackgroundWhite: [],
+        backgroundIcons: backgroundIcons,
         sizesFavicon: sizesFavicon,
         faviconFileName: 'icon-64x64-favicon.ico',
       }),
@@ -81,13 +90,6 @@ export default defineConfig(({ command }) => {
             description: VITE_DEFAULT_DESCRIPTION,
             themeColor: VITE_DEFAULT_THEME_COLOR,
             robotsMeta: robotsMetaContent,
-            icon57: `${htmlPublicBasePath}icons/icon-57x57.png`,
-            icon72: `${htmlPublicBasePath}icons/icon-72x72.png`,
-            icon76: `${htmlPublicBasePath}icons/icon-76x76.png`,
-            icon114: `${htmlPublicBasePath}icons/icon-114x114.png`,
-            icon120: `${htmlPublicBasePath}icons/icon-120x120.png`,
-            icon144: `${htmlPublicBasePath}icons/icon-144x144.png`,
-            icon152: `${htmlPublicBasePath}icons/icon-152x152.png`,
             icon180: `${htmlPublicBasePath}icons/icon-180x180.png`,
             icon64Fav: `${htmlPublicBasePath}icons/icon-64x64-favicon.ico`,
           },
@@ -146,8 +148,11 @@ export default defineConfig(({ command }) => {
             prefix: 'icon',
             sizesBackgroundWhite: [],
             sizesBackgroundTransparent: sizesBackgroundTransparent,
+            backgroundIcons: backgroundIcons,
             sizesFavicon: sizesFavicon,
             faviconFileName: 'icon-64x64-favicon.ico',
+            maskableFromSize: 192,
+            faviconInManifest: false,
           }),
         },
       }),
